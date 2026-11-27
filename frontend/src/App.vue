@@ -47,6 +47,7 @@ onMounted(() => {
         <label for="role-select" class="role-label">Rôle :</label>
         <select id="role-select" v-model="settings.selectedRole" class="role-select">
           <option value="Benevole">Bénévole</option>
+          <option value="Organisateur">Organisateur</option>
           <option value="Mega_organisateur">Méga-Organisateur</option>
         </select>
         <div v-if="settings.selectedRole == 'Benevole'" class="benevole-picker">
