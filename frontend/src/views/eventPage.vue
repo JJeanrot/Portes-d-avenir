@@ -1,40 +1,77 @@
 <script setup>
+import { ref, computed } from 'vue';
+import { useEvenementsStore } from '@/stores/evenements.js';
+import { useDepartementStore } from '@/stores/departement.js';
+import eventCard from '@/components/eventCard.vue';
 
-import {useEvenementsStore} from "@/stores/evenements.js";
-import eventCard from "@/components/eventCard.vue"
-import {computed, ref} from "vue";
-const es = useEvenementsStore()
-const sortBy = ref('date')
-const sortDirection = ref('asc')
+const es = useEvenementsStore();
+const departementStore = useDepartementStore();
 
-const evenementsTries = computed(() => {
-  const direction = sortDirection.value === 'asc' ? 1 : -1;
+// Critères de filtrage
+const texteRecherche = ref('');
+const departementSelectionne = ref('');
+const dateFiltre = ref('');
+const villeFiltre = ref('');
 
-  return es.evenements
-    .map((evenement, index) => ({ evenement, index }))
-    .sort((a, b) => {
-      let comparaison;
+// Critères de tri
+const sortBy = ref('date');
+const sortDirection = ref('asc');
 
-      if (sortBy.value === 'name') {
-        const nomA = a.evenement.nom_evenements || a.evenement.nom_evenement || a.evenement.nom || '';
-        const nomB = b.evenement.nom_evenements || b.evenement.nom_evenement || b.evenement.nom || '';
-        comparaison = nomA.localeCompare(nomB, 'fr', { sensitivity: 'base', numeric: true });
-      } else {
-        const dateA = new Date(String(a.evenement.date_evenements || a.evenement.date_event || '').replace(' ', 'T')).getTime();
-        const dateB = new Date(String(b.evenement.date_evenements || b.evenement.date_event || '').replace(' ', 'T')).getTime();
-        const dateAValide = Number.isFinite(dateA);
-        const dateBValide = Number.isFinite(dateB);
-
-        if (dateAValide !== dateBValide) return dateAValide ? -1 : 1;
-        if (!dateAValide) return a.index - b.index;
-        comparaison = dateA - dateB;
+// Liste dynamique des villes extraites des adresses des départements (optionnel mais pratique pour un <select>)
+const listeVilles = computed(() => {
+  const villes = new Set();
+  departementStore.departements.forEach(dep => {
+    if (dep.adresse) {
+      // Récupère le dernier mot ou la ville après le code postal
+      const match = dep.adresse.match(/\d{5}\s+([a-zA-ZÀ-ÿ\s-]+)$/);
+      if (match) {
+        villes.add(match[1].trim());
       }
-
-      return comparaison === 0 ? a.index - b.index : comparaison * direction;
-    })
-    .map(({ evenement }) => evenement);
+    }
+  });
+  return Array.from(villes);
 });
 
+// Pipeline optimisé : Filtrage multi-critères puis Tri
+const evenementsFiltresEtTries = computed(() => {
+  // 1. Filtrage
+  let resultat = es.evenements.filter(e => {
+    // Filtre Nom
+    const nom = (e.nom_evenements || e.nom_evenement || e.nom || '').toLowerCase();
+    const correspondTexte = nom.includes(texteRecherche.value.toLowerCase().trim());
+
+    // Filtre Département
+    const correspondDepartement = departementSelectionne.value === ''
+        || Number(e.departement_id) === Number(departementSelectionne.value);
+
+    // Filtre Date (format YYYY-MM-DD)
+    const dateEventStr = String(e.date_evenements || e.date_event || '');
+    const correspondDate = !dateFiltre.value
+        || dateEventStr.startsWith(dateFiltre.value);
+
+    // Filtre Ville (via l'adresse du département associé ou champ ville si existant)
+    const dep = departementStore.departements.find(d => d.id_departement === Number(e.departement_id));
+    const adresseComplete = (dep?.adresse || e.ville || '').toLowerCase();
+    const correspondVille = !villeFiltre.value
+        || adresseComplete.includes(villeFiltre.value.toLowerCase().trim());
+
+    return correspondTexte && correspondDepartement && correspondDate && correspondVille;
+  });
+
+  // 2. Tri
+  const direction = sortDirection.value === 'asc' ? 1 : -1;
+  return resultat.sort((a, b) => {
+    if (sortBy.value === 'name') {
+      const nomA = a.nom_evenements || a.nom_evenement || a.nom || '';
+      const nomB = b.nom_evenements || b.nom_evenement || b.nom || '';
+      return nomA.localeCompare(nomB, 'fr', { sensitivity: 'base', numeric: true }) * direction;
+    } else {
+      const dateA = new Date(String(a.date_evenements || a.date_event || '').replace(' ', 'T')).getTime();
+      const dateB = new Date(String(b.date_evenements || b.date_event || '').replace(' ', 'T')).getTime();
+      return (dateA - dateB) * direction;
+    }
+  });
+});
 </script>
 
 <template>
@@ -45,6 +82,55 @@ const evenementsTries = computed(() => {
         Événements en attente de validation ({{ es.evenementsNonValides.length }})
       </router-link>
     </div>
+
+    <!-- Contrôles de filtrage -->
+    <!-- Contrôles de filtrage -->
+    <div class="filter-controls">
+      <!-- Recherche par nom -->
+      <input
+          type="text"
+          v-model="texteRecherche"
+          placeholder="Rechercher par nom..."
+      />
+
+      <!-- Filtrer par département -->
+      <select v-model="departementSelectionne">
+        <option value="">Tous les départements</option>
+        <option
+            v-for="dep in departementStore.departements"
+            :key="dep.id_departement"
+            :value="dep.id_departement"
+        >
+          {{ dep.nom }}
+        </option>
+      </select>
+
+      <!-- Filtrer par ville -->
+      <select v-model="villeFiltre">
+        <option value="">Toutes les villes</option>
+        <option v-for="ville in listeVilles" :key="ville" :value="ville">
+          {{ ville }}
+        </option>
+      </select>
+
+      <!-- Filtrer par date -->
+      <input
+          type="date"
+          v-model="dateFiltre"
+          aria-label="Filtrer par date"
+      />
+
+      <!-- Bouton réinitialiser les filtres (optionnel) -->
+      <button
+          v-if="texteRecherche || departementSelectionne || dateFiltre || villeFiltre"
+          class="btn-reset"
+          @click="texteRecherche = ''; departementSelectionne = ''; dateFiltre = ''; villeFiltre = '';"
+      >
+        Réinitialiser
+      </button>
+    </div>
+
+    <!-- Contrôles de tri -->
     <div class="sort-controls">
       <label for="sort-by">Trier par</label>
       <select id="sort-by" v-model="sortBy">
@@ -62,8 +148,10 @@ const evenementsTries = computed(() => {
         </option>
       </select>
     </div>
+
+    <!-- Affichage réactif de la liste filtrée et triée -->
     <div class="event-container">
-      <div v-for="e in evenementsTries" :key="e.id_evenement">
+      <div v-for="e in evenementsFiltresEtTries" :key="e.id_evenement">
         <event-card :evenement="e"></event-card>
       </div>
     </div>
@@ -112,6 +200,23 @@ const evenementsTries = computed(() => {
   background-color: var(--green-100, #e4ede7);
 }
 
+.filter-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.filter-controls input,
+.filter-controls select {
+  width: auto;
+  min-width: 12rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--green-200, #cddcd3);
+  border-radius: 0.5rem;
+}
+
 .sort-controls {
   display: flex;
   align-items: center;
@@ -155,6 +260,18 @@ const evenementsTries = computed(() => {
 
   .lien-validation {
     align-self: flex-start;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-controls input,
+  .filter-controls select {
+    width: 100%;
+    min-width: 0;
   }
 
   .sort-controls {
