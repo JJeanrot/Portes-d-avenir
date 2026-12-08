@@ -45,7 +45,10 @@ function inscrire() {
     "evenement_id": evenement_id
   }
 
-  inscriptionStore.addInscription(inscription); 
+  const i = inscriptionStore.contains(inscription); 
+  if (!i) {
+    inscriptionStore.addInscription(inscription); 
+  }
 }
 </script>
 

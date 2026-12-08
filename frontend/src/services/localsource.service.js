@@ -1,4 +1,4 @@
-import { departements, evenements } from "@/datasource/data.js"
+import { departements, evenements, inscriptions, benevoles } from "@/datasource/data.js"
 
 function getAllDepartements() {
     return {error: 0, data: departements};
@@ -25,8 +25,8 @@ function getEvenementsNonValides() {
 }
 
 function addInscription(inscription) {
-    console.log(inscriptions);
     inscriptions.push(inscription);
+    console.log(inscriptions);
     return {error: 0, data: inscription}
 }
 
@@ -78,5 +78,12 @@ export default {
     getBenevoleInscriptions,
     addInscription,
 
-    getAllDepartements, getEvenements, getEvenementsNonValides, validerEvenement, addEvenement, deleteEvenement, updateEvenement
+    getAllDepartements, 
+
+    getEvenements, 
+    getEvenementsNonValides, 
+    validerEvenement, 
+    addEvenement, 
+    deleteEvenement, 
+    updateEvenement
 }
