@@ -15,6 +15,53 @@ paths:
                 items:
                   $ref: './openapi.yaml#/components/schemas/Evenement'
 
+  /event/benevole:
+    get:
+      tags:
+        - Événements
+      summary: Événements inscrits pour un bénévole
+      description: Récupère les événements auxquels le bénévole identifié est inscrit.
+      parameters:
+        - name: id_benevole
+          in: query
+          required: true
+          description: Identifiant du bénévole.
+          schema:
+            type: integer
+            minimum: 1
+            example: 1
+      responses:
+        '200':
+          description: Liste des événements du bénévole récupérée avec succès.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id_evenement:
+                      type: integer
+                      example: 1
+                    nom_evenement:
+                      type: string
+                      example: Journée Portes Ouvertes
+                    image:
+                      type: string
+                      nullable: true
+                      example: jpo.jpg
+                    date_event:
+                      type: string
+                      format: date-time
+                      example: '2026-12-05T09:00:00.000Z'
+                    departement_id:
+                      type: integer
+                      nullable: true
+                      example: 1
+                    valide:
+                      type: boolean
+                      example: true
+
     post:
       tags:
         - Événements

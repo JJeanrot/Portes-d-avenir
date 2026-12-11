@@ -30,6 +30,8 @@ paths:
                   $ref: '#/components/schemas/FAQ'
   /event:
     $ref: './evenements.yaml#/paths/~1event'
+  /api/event/benevole:
+    $ref: './evenements.yaml#/paths/~1event~1benevole'
   /event/non-valides:
     $ref: './evenements.yaml#/paths/~1event~1non-valides'
   /event/{id}:

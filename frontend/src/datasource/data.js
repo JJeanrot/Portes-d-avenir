@@ -166,6 +166,21 @@ let reservations_materiel = [
     { "evenement_id": 6, "materiel_id": 9, "quantite": 30 }
 ];
 
+let faq = [
+    {
+        "titre": "Comment consulter les événements à venir ?",
+        "reponse": "Ouvrez la page Événements pour parcourir les événements validés. Vous pouvez les rechercher et les filtrer par département, ville ou date."
+    },
+    {
+        "titre": "Où trouver les informations sur le matériel disponible ?",
+        "reponse": "La page Matériel présente les stocks disponibles. Vous pouvez filtrer la liste par département et par catégorie."
+    },
+    {
+        "titre": "La FAQ est-elle accessible à tous ?",
+        "reponse": "Oui. La FAQ est publique et peut être consultée sans sélectionner de rôle ni de bénévole."
+    }
+];
+
 export {
     departements,
     evenements,
@@ -174,5 +189,6 @@ export {
     inscriptions,
     categories_materiel,
     materiels,
-    reservations_materiel
+    reservations_materiel,
+    faq
 }
