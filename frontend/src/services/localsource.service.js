@@ -1,4 +1,4 @@
-import { departements, evenements, inscriptions, benevoles, materiels, categories_materiel, reservations_materiel } from "@/datasource/data.js"
+import { departements, evenements, inscriptions, benevoles, organisateurs, materiels, categories_materiel, reservations_materiel, faq } from "@/datasource/data.js"
 
 function getAllDepartements() {
     return {error: 0, data: departements};
@@ -44,6 +44,13 @@ function validerEvenement(idEvenement) {
 }
 
 function addEvenement(evenement) {
+    const organisateurRaw = evenement.organisateur_id ?? evenement.id_organisateur;
+    const organisateurId = Number(organisateurRaw);
+    if (organisateurRaw === undefined || organisateurRaw === null || organisateurRaw === '' || Number.isNaN(organisateurId)
+        || !organisateurs.some(o => Number(o.id_organisateur) === organisateurId)) {
+        return {error: 1, status: 403, data: 'Seul un organisateur peut créer un événement'}
+    }
+    evenement.organisateur_id = organisateurId;
     if (evenement.valide === undefined) {
         evenement.valide = false;
     }
@@ -69,6 +76,7 @@ function updateEvenement(evenement) {
         if (evenement.image !== undefined) evt.image = evenement.image;
         if (evenement.date_event !== undefined) evt.date_event = evenement.date_event;
         if (evenement.departement_id !== undefined) evt.departement_id = Number(evenement.departement_id);
+        if (evenement.organisateur_id !== undefined) evt.organisateur_id = evenement.organisateur_id === null ? null : Number(evenement.organisateur_id);
         if (evenement.valide !== undefined) evt.valide = Boolean(evenement.valide);
         return {error: 0, data: evt};
     }
@@ -87,6 +95,10 @@ function getAllReservationsMateriel() {
     return {error: 0, data: reservations_materiel};
 }
 
+function getAllFaq() {
+    return {error: 0, data: faq};
+}
+
 function addMateriel(materiel) {
     if (!materiel.id_materiel) {
         const maxId = materiels.reduce((max, m) => Math.max(max, Number(m.id_materiel) || 0), 0);
@@ -98,6 +110,8 @@ function addMateriel(materiel) {
 
 export default {
     getAllBenevoles,
+    getAllOrganisateurs,
+    getAllFaq,
     addMateriel,
     getAllCategoriesMateriel,
     getAllReservationsMateriel,
