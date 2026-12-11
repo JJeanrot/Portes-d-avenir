@@ -34,6 +34,15 @@ function addInscription(inscription) {
     return {error: 0, data: inscription}
 }
 
+function deleteInscription(inscription) {
+    let index = inscriptions.findIndex(i => i.id_benevole === inscription.id_benevole && i.id_evenement === inscriptions.id_evenement);
+    if (index !== -1) {
+        inscriptions.splice(index, 1);
+    }
+    console.log(inscriptions);
+    return {error: 0, data: inscription}
+}
+
 function validerEvenement(idEvenement) {
     let evt = evenements.find(e => e.id_evenement === Number(idEvenement));
     if (evt) {
@@ -119,6 +128,7 @@ export default {
     getAllInscriptions,
     getBenevoleInscriptions,
     addInscription,
+    deleteInscription,
 
     getAllDepartements, 
 

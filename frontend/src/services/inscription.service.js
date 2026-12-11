@@ -12,6 +12,10 @@ async function addInscriptionFromLocalSource(inscription) {
     return LocalSource.addInscription(inscription);
 }
 
+async function deleteInscriptionFromLocalSource(inscription) {
+    return LocalSource.deleteInscription(inscription);
+}
+
 async function getInscriptions() {
     let response = null;
     try {
@@ -45,9 +49,21 @@ async function addInscription(inscription) {
     return response
 }
 
+async function deleteInscription(inscription) {
+    let response = null;
+    try {
+        response = await deleteInscriptionFromLocalSource(inscription);
+    } catch(err) {
+        response = {error: 1, status: 404, data: 'erreur réseau, impossible de se connecter au serveur' };
+    }
+    return response;
+}
+
+
 export default {
     getInscriptions,
     getBenevoleInscriptions,
-    addInscription
+    addInscription,
+    deleteInscription
 }
 
