@@ -5,12 +5,14 @@ import { useInscriptionStore } from "@/stores/inscription.js";
 import { useEvenementsStore } from "@/stores/evenements.js";
 import { useMaterielStore } from "@/stores/materiel.js";
 import { useSettingsStore } from "@/stores/settings.js";
+import { useBenevoleStore } from "@/stores/benevole.js";
 
 const departementStore = useDepartementStore();
 const evenementsStore = useEvenementsStore();
 const inscriptionStore = useInscriptionStore();
 const materielStore = useMaterielStore();
 const settings = useSettingsStore();
+const benevoleStore = useBenevoleStore();
 
 onMounted(() => {
     departementStore.getDepartements();
@@ -19,6 +21,7 @@ onMounted(() => {
     evenementsStore.getEvenementsNonValides();
     evenementsStore.getLowestAvailableEvenementId();
     materielStore.getMateriels();
+    benevoleStore.getBenevoles();
 });
 </script>
 
