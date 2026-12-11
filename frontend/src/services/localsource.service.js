@@ -1,4 +1,4 @@
-import { departements, evenements, inscriptions, benevoles, materiels, categories_materiel, reservations_materiel } from "@/datasource/data.js"
+import { departements, evenements, inscriptions, benevoles, materiels, categories_materiel, reservations_materiel, faq } from "@/datasource/data.js"
 
 function getAllDepartements() {
     return {error: 0, data: departements};
@@ -83,6 +83,10 @@ function getAllReservationsMateriel() {
     return {error: 0, data: reservations_materiel};
 }
 
+function getAllFaq() {
+    return {error: 0, data: faq};
+}
+
 function addMateriel(materiel) {
     if (!materiel.id_materiel) {
         const maxId = materiels.reduce((max, m) => Math.max(max, Number(m.id_materiel) || 0), 0);
@@ -111,5 +115,6 @@ export default {
     deleteEvenement, 
     updateEvenement,
 
-    getAllMateriels
+    getAllMateriels,
+    getAllFaq
 }

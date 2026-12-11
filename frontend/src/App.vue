@@ -43,6 +43,9 @@ onMounted(() => {
         <router-link :to="{ name: 'materiel' }" class="nav-btn">
           Matériel
         </router-link>
+        <router-link :to="{ name: 'faq' }" class="nav-btn">
+          FAQ
+        </router-link>
         <router-link :to="{ name: 'eventcreate' }" class="nav-btn">
           + Créer événement
         </router-link>
