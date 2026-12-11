@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const swaggerUI = require('swagger-ui-express');
 const routesEvenements = require('./routes/evenements.routes');
+const routesFaq = require('./routes/faq.routes');
 const chargerDocumentation = require('./docs/charger-docs');
 
 const app = express();
@@ -23,6 +24,7 @@ chargerDocumentation()
     });
 
 app.use('/event', routesEvenements);
+app.use('/api/faq', routesFaq);
 
 
 
