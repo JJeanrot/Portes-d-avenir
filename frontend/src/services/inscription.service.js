@@ -30,7 +30,7 @@ async function getInscriptions() {
 async function getBenevoleInscriptions(benevole_id) {
     let response = null;
     try {
-        response = await getBenevoleInscriptionsFromLocalSourcell(benevole_id);
+        response = await getBenevoleInscriptionsFromLocalSource(benevole_id);
     }
     catch(err) {
         response = {error: 1, status: 404, data: 'erreur réseau, impossible de se connecter au serveur'  }
