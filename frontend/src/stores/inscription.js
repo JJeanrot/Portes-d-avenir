@@ -1,4 +1,4 @@
-import {ref, toRaw} from "vue"
+import {ref} from "vue"
 import {defineStore} from "pinia"
 
 import InscriptionService from "@/services/inscription.service"
@@ -36,16 +36,10 @@ export const useInscriptionStore = defineStore("inscription", () => {
     }   
 
     function contains(inscription) {
-        let c = false;
-        inscriptions.value.forEach(ins => {
-            if (toRaw(ins).evenement_id === inscription.evenement_id &&
-                toRaw(ins).benevole_id === inscription.benevole_id
-                ) {
-                c = true;
-            }
-        });
-
-        return c;
+        return inscriptions.value.some(ins =>
+            Number(ins.evenement_id) === Number(inscription.evenement_id)
+            && Number(ins.benevole_id) === Number(inscription.benevole_id)
+        );
     }
 
     return { inscriptions, getInscriptions, addInscription, deleteInscription, contains }
