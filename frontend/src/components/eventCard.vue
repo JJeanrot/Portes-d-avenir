@@ -50,6 +50,10 @@ function inscrire() {
     inscriptionStore.addInscription(inscription); 
   }
 }
+
+function reserverMateriel() {
+    
+}
 </script>
 
 <template>
@@ -86,6 +90,13 @@ function inscrire() {
 
     <div v-if="settings.selectedRole == 'Benevole'" class="carte-actions">
         <button @click="inscrire()">S'inscrire</button>
+    </div>
+
+
+    <div v-if="settings.selectedRole == 'Organisateur'" class="carte-actions">
+      <router-link :to="{ name: 'getmateriel' }">
+        <button @click="reserverMateriel()">Réserver matériel</button>
+      </router-link>
     </div>
   </article>
 </template>
