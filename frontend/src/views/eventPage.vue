@@ -2,10 +2,35 @@
 import { ref, computed } from 'vue';
 import { useEvenementsStore } from '@/stores/evenements.js';
 import { useDepartementStore } from '@/stores/departement.js';
+import { useBenevoleStore } from '@/stores/benevole.js';
+import { useInscriptionStore } from '@/stores/inscription.js';
+import { useSettingsStore } from '@/stores/settings.js';
 import eventCard from '@/components/eventCard.vue';
 
 const es = useEvenementsStore();
 const departementStore = useDepartementStore();
+const benevoleStore = useBenevoleStore();
+const inscriptionStore = useInscriptionStore();
+const settings = useSettingsStore();
+const showOnlyMyEvents = ref(false);
+
+const benevoleSelectionne = computed(() => benevoleStore.benevoles.find(
+  benevole => Number(benevole.id_benevole) === Number(settings.selectedBenevoleId)
+));
+const benevoleIdActif = computed(() =>
+  benevoleSelectionne.value?.id_benevole ?? settings.selectedBenevoleId
+);
+
+function estInscrit(evenement) {
+  return inscriptionStore.inscriptions.some(inscription =>
+    Number(inscription.benevole_id) === Number(benevoleIdActif.value)
+    && Number(inscription.evenement_id) === Number(evenement.id_evenement)
+  );
+}
+
+const nombreEvenementsInscrits = computed(() =>
+  es.evenements.filter(estInscrit).length
+);
 
 // Critères de filtrage
 const texteRecherche = ref('');
@@ -55,7 +80,13 @@ const evenementsFiltresEtTries = computed(() => {
     const correspondVille = !villeFiltre.value
         || adresseComplete.includes(villeFiltre.value.toLowerCase().trim());
 
-    return correspondTexte && correspondDepartement && correspondDate && correspondVille;
+    const correspondInscription = !showOnlyMyEvents.value || estInscrit(e);
+
+    return correspondTexte
+      && correspondDepartement
+      && correspondDate
+      && correspondVille
+      && correspondInscription;
   });
 
   // 2. Tri
@@ -130,6 +161,19 @@ const evenementsFiltresEtTries = computed(() => {
       </button>
     </div>
 
+    <div v-if="settings.selectedRole === 'Benevole'" class="benevole-filter">
+      <button
+        type="button"
+        class="btn-inscriptions"
+        :class="{ 'is-active': showOnlyMyEvents }"
+        :aria-pressed="showOnlyMyEvents"
+        @click="showOnlyMyEvents = !showOnlyMyEvents"
+      >
+        {{ showOnlyMyEvents ? 'Afficher tous les événements' : 'Mes événements inscrits' }}
+        <span class="inscription-count">{{ nombreEvenementsInscrits }}</span>
+      </button>
+    </div>
+
     <!-- Contrôles de tri -->
     <div class="sort-controls">
       <label for="sort-by">Trier par</label>
@@ -155,6 +199,9 @@ const evenementsFiltresEtTries = computed(() => {
         <event-card :evenement="e"></event-card>
       </div>
     </div>
+    <p v-if="evenementsFiltresEtTries.length === 0" class="empty-state">
+      Aucun événement ne correspond à ces filtres.
+    </p>
   </div>
 </template>
 
@@ -217,6 +264,50 @@ const evenementsFiltresEtTries = computed(() => {
   border-radius: 0.5rem;
 }
 
+.benevole-filter {
+  margin-bottom: 1.25rem;
+}
+
+.btn-inscriptions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--green-300, #a7c2b2);
+  border-radius: 0.6rem;
+  background: var(--surface, #fff);
+  color: var(--green-800, #264536);
+  font-weight: 600;
+}
+
+.btn-inscriptions:hover,
+.btn-inscriptions.is-active {
+  border-color: var(--green-700, #2f5842);
+  background: var(--green-100, #e4ede7);
+  color: var(--green-900, #1c3328);
+}
+
+.inscription-count {
+  display: inline-grid;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.35rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--green-700, #2f5842);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px dashed var(--green-300, #a7c2b2);
+  border-radius: 0.75rem;
+  color: var(--text-muted, #55655c);
+  text-align: center;
+}
+
 .sort-controls {
   display: flex;
   align-items: center;
@@ -272,6 +363,11 @@ const evenementsFiltresEtTries = computed(() => {
   .filter-controls select {
     width: 100%;
     min-width: 0;
+  }
+
+  .btn-inscriptions {
+    width: 100%;
+    justify-content: center;
   }
 
   .sort-controls {
