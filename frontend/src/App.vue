@@ -19,6 +19,8 @@ onMounted(() => {
     evenementsStore.getEvenementsNonValides();
     evenementsStore.getLowestAvailableEvenementId();
     materielStore.getMateriels();
+    materielStore.getCategories();
+    materielStore.getReservations();
 });
 </script>
 
@@ -34,6 +36,9 @@ onMounted(() => {
       <nav class="navbar-links">
         <router-link :to="{ name: 'getevent' }" class="nav-btn">
           Événements
+        </router-link>
+        <router-link :to="{ name: 'materiel' }" class="nav-btn">
+          Matériel
         </router-link>
         <router-link :to="{ name: 'eventcreate' }" class="nav-btn">
           + Créer événement
