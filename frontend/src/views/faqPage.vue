@@ -36,6 +36,9 @@ onMounted(() => {
 </template>
 
 <style scoped>
+header {
+  background: white;
+}
 .faq-page {
   width: min(100% - 2rem, 52rem);
   margin: 0 auto;
