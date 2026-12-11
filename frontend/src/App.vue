@@ -102,6 +102,7 @@ onMounted(() => {
 
 .navbar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   padding: 0.85rem 2rem;
@@ -111,6 +112,14 @@ onMounted(() => {
   top: 0;
   z-index: 50;
   gap: 1.5rem;
+}
+
+.navbar-brand {
+  min-width: 0;
+}
+
+.navbar-brand .brand-title {
+  white-space: nowrap;
 }
 
 .navbar-brand .brand-link {
@@ -125,8 +134,10 @@ onMounted(() => {
 
 .navbar-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .nav-btn {
@@ -142,6 +153,7 @@ onMounted(() => {
   transition: all 0.2s ease;
   background-color: transparent;
   border: 1px solid transparent;
+  white-space: nowrap;
 }
 
 .nav-btn:hover {
@@ -173,8 +185,10 @@ onMounted(() => {
 
 .navbar-role {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .role-label {
@@ -227,6 +241,67 @@ onMounted(() => {
 .benevole-select:focus,
 .organisateur-select:focus {
   border-color: #2563eb;
+}
+
+@media (max-width: 68rem) {
+  .navbar {
+    padding: 0.75rem 1rem;
+    gap: 0.75rem 1rem;
+  }
+
+  .navbar-links {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 38rem) {
+  .navbar {
+    padding: 0.65rem 0.75rem;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .navbar-brand .brand-link {
+    font-size: 1.05rem;
+  }
+
+  .navbar-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: none;
+  }
+
+  .navbar-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .navbar-role {
+    justify-content: flex-end;
+  }
+
+  .role-label,
+  .benevole-label,
+  .organisateur-label {
+    font-size: 0.8rem;
+  }
+
+  .role-select {
+    min-width: 0;
+    max-width: 11rem;
+  }
+
+  .role-select,
+  .benevole-select,
+  .organisateur-select {
+    font-size: 1rem;
+  }
 }
 
 .main-content {
