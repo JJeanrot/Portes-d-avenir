@@ -92,9 +92,28 @@ let inscriptions = [
     }
 ];
 
+let materiels = [
+    {
+        "id_materiel": 1,
+        "nom": "Ecran",
+        "stock": 10
+    },
+    {
+        "id_materiel": 2,
+        "nom": "Table",
+        "stock": 50
+    },
+    {
+        "id_materiel": 3,
+        "nom": "Chaise",
+        "stock": 100
+    }
+];
+
 export {
     departements,
     evenements,
     benevoles,
-    inscriptions
+    inscriptions,
+    materiels
 }
