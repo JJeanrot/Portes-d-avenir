@@ -4,6 +4,7 @@ drop table if exists categorie_materiel;
 drop table if exists inscription;
 drop table if exists benevole;
 drop table if exists evenement;
+drop table if exists organisateur;
 drop table if exists departement;
 
 
@@ -13,14 +14,22 @@ create table departement(
     address varchar(255)
 );
 
+create table organisateur(
+    id_organisateur int primary key AUTO_INCREMENT,
+    departement_id int,
+    foreign key (departement_id) references departement(id_departement)
+);
+
 create table evenement(
     id_evenement int primary key AUTO_INCREMENT,
     nom varchar(255),
     image varchar(255),
     date_event DATETIME,
     departement_id int,
+    organisateur_id int,
     valide boolean default false,
-    foreign key evenement(departement_id) references departement(id_departement)
+    foreign key evenement(departement_id) references departement(id_departement),
+    foreign key (organisateur_id) references organisateur(id_organisateur)
 );
 
 create table benevole(

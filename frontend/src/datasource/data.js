@@ -23,6 +23,7 @@ let evenements = [
         "image": "jpo_informatique.jpg",
         "date_event": "2026-12-05 09:00:00",
         "departement_id": 1,
+        "organisateur_id": 1,
         "valide": true
     },
     {
@@ -31,6 +32,7 @@ let evenements = [
         "image": "jpo_informatique_lyceens.jpg",
         "date_event": "2027-02-06 13:30:00",
         "departement_id": 1,
+        "organisateur_id": 1,
         "valide": false
     },
 
@@ -40,6 +42,7 @@ let evenements = [
         "image": "jpo_genie_civil.jpg",
         "date_event": "2026-12-12 09:00:00",
         "departement_id": 2,
+        "organisateur_id": 2,
         "valide": true
     },
     {
@@ -48,6 +51,7 @@ let evenements = [
         "image": "jpo_genie_civil_labos.jpg",
         "date_event": "2027-01-30 14:00:00",
         "departement_id": 2,
+        "organisateur_id": 2,
         "valide": false
     },
 
@@ -57,6 +61,7 @@ let evenements = [
         "image": "jpo_reseaux_telecoms.jpg",
         "date_event": "2026-12-05 10:00:00",
         "departement_id": 3,
+        "organisateur_id": 3,
         "valide": true
     },
     {
@@ -65,6 +70,7 @@ let evenements = [
         "image": "jpo_reseaux_formations.jpg",
         "date_event": "2027-03-06 09:30:00",
         "departement_id": 3,
+        "organisateur_id": 3,
         "valide": false
     }
 ];
@@ -82,6 +88,21 @@ let benevoles = [
     {
         "id_benevole": 3,
         "departement_id": 2
+    }
+];
+
+let organisateurs = [
+    {
+        "id_organisateur": 1,
+        "departement_id": 1
+    },
+    {
+        "id_organisateur": 2,
+        "departement_id": 2
+    },
+    {
+        "id_organisateur": 3,
+        "departement_id": 3
     }
 ];
 
@@ -149,6 +170,7 @@ export {
     departements,
     evenements,
     benevoles,
+    organisateurs,
     inscriptions,
     categories_materiel,
     materiels,

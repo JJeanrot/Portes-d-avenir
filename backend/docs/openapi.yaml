@@ -164,6 +164,11 @@ components:
         departement_id:
           type: integer
           example: 1
+        organisateur_id:
+          type: integer
+          nullable: true
+          description: Identifiant de l'organisateur ayant créé l'événement (création réservée aux organisateurs).
+          example: 1
         valide:
           type: boolean
           description: Indique si l'événement a été validé.
@@ -202,6 +207,10 @@ components:
         departement_id:
           type: integer
           example: 1
+        organisateur_id:
+          type: integer
+          description: Identifiant de l'organisateur créant l'événement (requis, seul un organisateur peut créer un événement).
+          example: 1
         valide:
           type: boolean
           default: false
@@ -210,6 +219,7 @@ components:
         - nom_evenements
         - date_evenements
         - departement_id
+        - organisateur_id
 
     EvenementCree:
       type: object
@@ -263,6 +273,11 @@ components:
           example: '2026-12-05T09:00:00'
         departement_id:
           type: integer
+          example: 1
+        organisateur_id:
+          type: integer
+          nullable: true
+          description: Identifiant de l'organisateur ayant créé l'événement. Si absent, l'organisateur actuel de l'événement est conservé.
           example: 1
         valide:
           type: boolean

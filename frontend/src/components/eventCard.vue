@@ -68,6 +68,7 @@ function reserverMateriel() {
       <span class="departement">{{ evenement.nom_departement }}</span>
       <h3 class="nom">{{ evenement.nom }}</h3>
       <p class="date">{{ dateFormatee }}</p>
+      <p v-if="evenement.organisateur_id" class="date">Organisateur #{{ evenement.organisateur_id }}</p>
       <router-link
         class="detail-link"
         :to="{ name: 'eventDetail', params: { id: evenement.id_evenement } }"

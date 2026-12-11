@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useSettingsStore } from '@/stores/settings.js'
 
 const routes = [
     {
@@ -8,7 +9,8 @@ const routes = [
     {
         path: '/event/create',
         name: 'eventcreate',
-        component: () => import('@/views/eventCreateView.vue')
+        component: () => import('@/views/eventCreateView.vue'),
+        meta: { organisateurRequis: true }
     },
     {
         path: '/event',
@@ -54,6 +56,12 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: routes,
+})
+
+router.beforeEach((to) => {
+  if (to.meta.organisateurRequis && !useSettingsStore().peutCreerEvenement) {
+    return { name: 'getevent' }
+  }
 })
 
 export default router

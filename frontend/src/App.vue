@@ -5,17 +5,20 @@ import { useInscriptionStore } from "@/stores/inscription.js";
 import { useEvenementsStore } from "@/stores/evenements.js";
 import { useMaterielStore } from "@/stores/materiel.js";
 import { useSettingsStore } from "@/stores/settings.js";
+import { useOrganisateurStore } from "@/stores/organisateur.js";
 import { useBenevoleStore } from "@/stores/benevole.js";
 
 const departementStore = useDepartementStore();
 const evenementsStore = useEvenementsStore();
 const inscriptionStore = useInscriptionStore();
 const materielStore = useMaterielStore();
+const organisateurStore = useOrganisateurStore();
 const settings = useSettingsStore();
 const benevoleStore = useBenevoleStore();
 
 onMounted(() => {
     departementStore.getDepartements();
+    organisateurStore.getOrganisateurs();
     inscriptionStore.getInscriptions();
     evenementsStore.getEvenements();
     evenementsStore.getEvenementsNonValides();
@@ -43,7 +46,7 @@ onMounted(() => {
         <router-link :to="{ name: 'materiel' }" class="nav-btn">
           Matériel
         </router-link>
-        <router-link :to="{ name: 'eventcreate' }" class="nav-btn">
+        <router-link v-if="settings.peutCreerEvenement" :to="{ name: 'eventcreate' }" class="nav-btn">
           + Créer événement
         </router-link>
         <router-link :to="{ name: 'eventValidation' }" class="nav-btn nav-btn-badge">
@@ -67,6 +70,14 @@ onMounted(() => {
             <option :value="1">1</option>
             <option :value="2">2</option>
             <option :value="3">3</option>
+          </select>
+        </div>
+        <div v-if="settings.selectedRole == 'Organisateur'" class="organisateur-picker">
+          <label for="organisateur-select" class="organisateur-label">Organisateur_id :</label>
+          <select id="organisateur-select" v-model="settings.selectedOrganisateurId" class="organisateur-select">
+            <option v-for="organisateur in organisateurStore.organisateurs" :key="organisateur.id_organisateur" :value="organisateur.id_organisateur">
+              {{ organisateur.id_organisateur }}
+            </option>
           </select>
         </div>
       </div>
@@ -184,18 +195,21 @@ onMounted(() => {
   border-color: #2563eb;
 }
 
-.benevole-picker {
+.benevole-picker,
+.organisateur-picker {
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-.benevole-label {
+.benevole-label,
+.organisateur-label {
   margin: 0;
   white-space: nowrap;
 }
 
-.benevole-select {
+.benevole-select,
+.organisateur-select {
   width: auto;
   min-width: 3.5rem;
   padding: 0.4rem 1.8rem 0.4rem 0.65rem;
@@ -205,6 +219,11 @@ onMounted(() => {
   color: #374151;
   font-size: 0.9rem;
   cursor: pointer;
+}
+
+.benevole-select:focus,
+.organisateur-select:focus {
+  border-color: #2563eb;
 }
 
 .main-content {

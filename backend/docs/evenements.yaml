@@ -19,7 +19,7 @@ paths:
       tags:
         - Événements
       summary: Créer un événement
-      description: Enregistre un nouvel événement dans la base de données. Par défaut, l'événement n'est pas validé (valide = false).
+      description: Enregistre un nouvel événement dans la base de données. Par défaut, l'événement n'est pas validé (valide = false). Seul un organisateur peut créer un événement (`organisateur_id` requis et existant).
       requestBody:
         required: true
         content:
@@ -33,6 +33,10 @@ paths:
             application/json:
               schema:
                 $ref: './openapi.yaml#/components/schemas/EvenementCree'
+        '400':
+          description: Organisateur introuvable (`organisateur_id` invalide).
+        '403':
+          description: Seul un organisateur peut créer un événement (`organisateur_id` manquant).
 
   /event/non-valides:
     get:

@@ -21,12 +21,24 @@ function getEvenementById(req, res, next) {
 }
 
 function createEvent(req, res, next) {
-    service.createEvent(req.body)
-        .then((result) => {
-            res.status(201).json({
-                message: "Événement créé",
-                id_evenement: Number(result.insertId)
-            });
+    const organisateurRaw = req.body?.organisateur_id ?? req.body?.id_organisateur;
+    const organisateurId = Number(organisateurRaw);
+    if (organisateurRaw === undefined || organisateurRaw === null || organisateurRaw === '' || Number.isNaN(organisateurId)) {
+        return res.status(403).json({ message: "Seul un organisateur peut créer un événement" });
+    }
+    service.organisateurExiste(organisateurId)
+        .then((existe) => {
+            if (!existe) {
+                return res.status(400).json({ message: "Organisateur introuvable" });
+            }
+            service.createEvent(req.body)
+                .then((result) => {
+                    res.status(201).json({
+                        message: "Événement créé",
+                        id_evenement: Number(result.insertId)
+                    });
+                })
+                .catch(next);
         })
         .catch(next);
 }

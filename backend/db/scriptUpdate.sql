@@ -3,6 +3,7 @@ DROP TABLE IF EXISTS reservation_sallle;
 DROP TABLE IF EXISTS materiel;
 DROP TABLE IF EXISTS salle;
 DROP TABLE IF EXISTS evenement;
+DROP TABLE IF EXISTS organisateur;
 DROP TABLE IF EXISTS user;
 DROP TABLE IF EXISTS role;
 DROP TABLE IF EXISTS categorie_materiel;
@@ -13,6 +14,13 @@ CREATE TABLE departement (
                              nom_departement VARCHAR(255) NOT NULL,
                              addresse_departement VARCHAR(255) NOT NULL,
                              PRIMARY KEY(id_departement)
+);
+
+CREATE TABLE organisateur (
+                            id_organisateur INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                            departement_id INT NOT NULL,
+                            PRIMARY KEY(id_organisateur),
+                            FOREIGN KEY(departement_id) REFERENCES departement(id_departement)
 );
 
 CREATE TABLE categorie_materiel (
@@ -42,9 +50,11 @@ CREATE TABLE evenement (
                            image_evenements VARCHAR(255),
                            date_evenements DATETIME NOT NULL,
                            departement_id INT NOT NULL,
+                           organisateur_id INT UNSIGNED NULL,
                            valide BOOLEAN NOT NULL DEFAULT FALSE,
                            PRIMARY KEY(id_evenement),
-                           FOREIGN KEY(departement_id) REFERENCES departement(id_departement)
+                           FOREIGN KEY(departement_id) REFERENCES departement(id_departement),
+                           FOREIGN KEY(organisateur_id) REFERENCES organisateur(id_organisateur)
 );
 
 CREATE TABLE salle (
@@ -93,6 +103,11 @@ INSERT INTO departement (nom_departement, addresse_departement) VALUES
                                                                     ('Génie Civil', '19 Avenue du Maréchal Juin, 90000 Belfort'),
                                                                     ('Réseaux et Télécommunications', '4 Place Tharradin, 25200 Montbéliard');
 
+INSERT INTO organisateur (departement_id) VALUES
+                                            (1),
+                                            (2),
+                                            (3);
+
 INSERT INTO categorie_materiel (nom_categorie_materiel) VALUES
                                                             ('Mobilier'),
                                                             ('Informatique');
@@ -111,16 +126,16 @@ INSERT INTO salle (departement_id, nom_sallle) VALUES
 (3, 'Salle Réseaux 2'),
 (3, 'Amphi Montbéliard');
 
-INSERT INTO evenement (nom_evenements, image_evenements, date_evenements, departement_id, valide) VALUES
+INSERT INTO evenement (nom_evenements, image_evenements, date_evenements, departement_id, organisateur_id, valide) VALUES
 -- Informatique (Belfort)
-('Journée Portes Ouvertes Informatique', 'jpo_informatique.jpg', '2026-12-05 09:00:00', 1, TRUE),
-('Portes Ouvertes Informatique - Session lycéens', 'jpo_informatique_lyceens.jpg', '2027-02-06 13:30:00', 1, FALSE),
+('Journée Portes Ouvertes Informatique', 'jpo_informatique.jpg', '2026-12-05 09:00:00', 1, 1, TRUE),
+('Portes Ouvertes Informatique - Session lycéens', 'jpo_informatique_lyceens.jpg', '2027-02-06 13:30:00', 1, 1, FALSE),
 -- Génie Civil (Belfort)
-('Journée Portes Ouvertes Génie Civil', 'jpo_genie_civil.jpg', '2026-12-12 09:00:00', 2, TRUE),
-('Portes Ouvertes Génie Civil - Visite des laboratoires', 'jpo_genie_civil_labos.jpg', '2027-01-30 14:00:00', 2, FALSE),
+('Journée Portes Ouvertes Génie Civil', 'jpo_genie_civil.jpg', '2026-12-12 09:00:00', 2, 2, TRUE),
+('Portes Ouvertes Génie Civil - Visite des laboratoires', 'jpo_genie_civil_labos.jpg', '2027-01-30 14:00:00', 2, 2, FALSE),
 -- Réseaux et Télécoms (Montbéliard)
-('Journée Portes Ouvertes Réseaux et Télécoms', 'jpo_reseaux_telecoms.jpg', '2026-12-05 10:00:00', 3, TRUE),
-('Portes Ouvertes Réseaux et Télécoms - Découverte des formations', 'jpo_reseaux_formations.jpg', '2027-03-06 09:30:00', 3, FALSE);
+('Journée Portes Ouvertes Réseaux et Télécoms', 'jpo_reseaux_telecoms.jpg', '2026-12-05 10:00:00', 3, 3, TRUE),
+('Portes Ouvertes Réseaux et Télécoms - Découverte des formations', 'jpo_reseaux_formations.jpg', '2027-03-06 09:30:00', 3, 3, FALSE);
 
 INSERT INTO materiel (categorie_materiel_id, nom_materiel, quantite, departement_id) VALUES
 -- Informatique (departement 1)

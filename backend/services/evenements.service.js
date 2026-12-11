@@ -3,8 +3,17 @@ const pool = require('../db/pool.js')
 
 const COLLUMN = "SELECT e.id_evenement, e.nom as nom, e.nom as nom_evenement, e.nom as nom_evenements, " +
     "e.image, e.image as image_evenements, e.date_event, e.date_event as date_evenements, e.valide, " +
+    "e.organisateur_id, e.organisateur_id as id_organisateur, " +
     "d.id_departement, d.nom as nom_departement, d.address as addresse_departement " +
     "FROM evenement e JOIN departement d ON e.departement_id = d.id_departement";
+
+function getOrganisateurId(eventData) {
+    const source = eventData.organisateur_id ?? eventData.id_organisateur;
+    if (source === undefined || source === null || source === '') {
+        return null;
+    }
+    return Number(source);
+}
 
 
 // return all the active event from the database (only validated)
@@ -62,8 +71,18 @@ async function updateEvent(idEvent, eventData) {
             ? new Date(dateSource).toISOString().slice(0, 19).replace('T', ' ')
             : null;
         const valide = eventData.valide ? true : false;
-        const query = "UPDATE evenement SET nom = ?, image = ?, date_event = ?, departement_id = ?, valide = ? WHERE id_evenement = ?";
-        return await pool.query(query, [nom, image, formattedDate, departement_id, valide, idEvent]);
+        const organisateur_id = getOrganisateurId(eventData);
+        const query = "UPDATE evenement SET nom = ?, image = ?, date_event = ?, departement_id = ?, organisateur_id = COALESCE(?, organisateur_id), valide = ? WHERE id_evenement = ?";
+        return await pool.query(query, [nom, image, formattedDate, departement_id, organisateur_id, valide, idEvent]);
+    } catch (err) {
+        throw err;
+    }
+}
+
+async function organisateurExiste(organisateurId) {
+    try {
+        const organisateurs = await pool.query("SELECT id_organisateur FROM organisateur WHERE id_organisateur = ?", [organisateurId]);
+        return organisateurs.length > 0;
     } catch (err) {
         throw err;
     }
@@ -79,8 +98,9 @@ async function createEvent(eventData) {
             ? new Date(dateSource).toISOString().slice(0, 19).replace('T', ' ')
             : null;
         const valide = eventData.valide ? true : false;
-        const query = "INSERT INTO evenement (nom, image, date_event, departement_id, valide) VALUES (?, ?, ?, ?, ?)";
-        return await pool.query(query, [nom, image, formattedDate, departement_id, valide]);
+        const organisateur_id = getOrganisateurId(eventData);
+        const query = "INSERT INTO evenement (nom, image, date_event, departement_id, organisateur_id, valide) VALUES (?, ?, ?, ?, ?, ?)";
+        return await pool.query(query, [nom, image, formattedDate, departement_id, organisateur_id, valide]);
     }catch(err){
         throw err
     }
@@ -117,4 +137,4 @@ async function delDepartement(idDept) {
     }
 }
 
-module.exports = { getEvenements, findEvenementById, getEvenementsNonValides, validerEvenement, delEvent, createEvent, updateEvent, getDepartements, createDepartement, delDepartement };
+module.exports = { getEvenements, findEvenementById, getEvenementsNonValides, validerEvenement, delEvent, createEvent, organisateurExiste, updateEvent, getDepartements, createDepartement, delDepartement };
