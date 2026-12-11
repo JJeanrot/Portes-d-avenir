@@ -7,8 +7,25 @@ info:
 tags:
   - name: Événements
     description: Gestion des événements et des départements
+  - name: FAQ
+    description: Questions et réponses fréquentes
 
 paths:
+  /api/faq:
+    get:
+      tags:
+        - FAQ
+      summary: Récupérer les questions fréquentes
+      description: Retourne les titres des questions de la FAQ et leurs réponses.
+      responses:
+        '200':
+          description: Questions fréquentes récupérées avec succès.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FAQ'
   /event:
     $ref: './evenements.yaml#/paths/~1event'
   /event/non-valides:
@@ -46,6 +63,19 @@ components:
         example: 1
 
   schemas:
+    FAQ:
+      type: object
+      properties:
+        titre:
+          type: string
+          example: Lorem ipsum dolor sit amet ?
+        reponse:
+          type: string
+          example: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      required:
+        - titre
+        - reponse
+
     # ---------- Départements ----------
     Departement:
       type: object
