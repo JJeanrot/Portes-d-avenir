@@ -19,7 +19,7 @@ const materielStore = useMaterielStore();
             
           <div class="carte">
             <h5 class="nom">{{ m.nom }}</h5>
-            <p>{{ m.stock }}</p>
+            <p>{{ m.quantite }}</p>
             <button>Réserver</button>
           </div>
 
