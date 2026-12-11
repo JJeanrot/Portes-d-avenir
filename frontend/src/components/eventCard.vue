@@ -1,5 +1,7 @@
 <script setup>
 
+import materiel from '@/components/materiel.vue';
+
 import {computed} from "vue";
 import {useEvenementsStore} from "@/stores/evenements.js";
 import {useBenevoleStore} from "@/stores/benevole.js";
@@ -52,7 +54,7 @@ function inscrire() {
 }
 
 function reserverMateriel() {
-    
+   
 }
 </script>
 
@@ -94,9 +96,9 @@ function reserverMateriel() {
 
 
     <div v-if="settings.selectedRole == 'Organisateur'" class="carte-actions">
-      <router-link :to="{ name: 'getmateriel' }">
-        <button @click="reserverMateriel()">Réserver matériel</button>
-      </router-link>
+      <button @click="reserverMateriel()">Réserver matériel</button>
+
+      <materiel></materiel>
     </div>
   </article>
 </template>

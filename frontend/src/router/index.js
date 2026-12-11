@@ -43,11 +43,6 @@ const routes = [
         name: 'eventDetail',
         component: () => import('@/views/eventDetailView.vue'),
         props: true
-    },
-    {
-        path: '/materiel',
-        name: 'getmateriel',
-        component: () => import('@/views/materielView.vue')
     }
 ]
 
