@@ -17,7 +17,7 @@ function getAllInscriptions() {
 }
 
 function getBenevoleInscriptions(idBenevole) {
-    return {error: 0, data: inscriptions.filter(i => i.benevole_id === idBenevole)};
+    return {error: 0, data: inscriptions.filter(i => Number(i.benevole_id) === Number(idBenevole))};
 }
 
 function getEvenements() {
@@ -29,17 +29,26 @@ function getEvenementsNonValides() {
 }
 
 function addInscription(inscription) {
+    const existingInscription = inscriptions.find(i =>
+        Number(i.benevole_id) === Number(inscription.benevole_id)
+        && Number(i.evenement_id) === Number(inscription.evenement_id)
+    );
+    if (existingInscription) {
+        return {error: 0, data: existingInscription};
+    }
+
     inscriptions.push(inscription);
-    console.log(inscriptions);
     return {error: 0, data: inscription}
 }
 
 function deleteInscription(inscription) {
-    let index = inscriptions.findIndex(i => i.id_benevole === inscription.id_benevole && i.id_evenement === inscriptions.id_evenement);
+    const index = inscriptions.findIndex(i =>
+        Number(i.benevole_id) === Number(inscription.benevole_id)
+        && Number(i.evenement_id) === Number(inscription.evenement_id)
+    );
     if (index !== -1) {
         inscriptions.splice(index, 1);
     }
-    console.log(inscriptions);
     return {error: 0, data: inscription}
 }
 
