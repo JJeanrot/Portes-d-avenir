@@ -26,6 +26,15 @@ export const useInscriptionStore = defineStore("inscription", () => {
         }
     }
 
+    async function deleteInscription(inscription) {
+        let response = await InscriptionService.deleteInscription(inscription);
+        if (response.error !== 0) {
+            console.log(response.data);
+        } else {
+            await getInscriptions();
+        }
+    }   
+
     function contains(inscription) {
         let c = false;
         inscriptions.value.forEach(ins => {
@@ -39,5 +48,5 @@ export const useInscriptionStore = defineStore("inscription", () => {
         return c;
     }
 
-    return { inscriptions, getInscriptions, addInscription, contains }
+    return { inscriptions, getInscriptions, addInscription, deleteInscription, contains }
 });

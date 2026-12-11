@@ -53,6 +53,32 @@ function inscrire() {
   }
 }
 
+function desinscrire() {
+
+  const benevole_id = Number(settings.selectedBenevoleId);
+  const evenement_id = props.evenement.id_evenement;
+
+  const inscription = {
+    "benevole_id": benevole_id,
+    "evenement_id": evenement_id
+  }
+
+  inscriptionStore.deleteInscription(inscription); 
+}
+
+const inscrit = computed(() => {
+
+  const benevole_id = Number(settings.selectedBenevoleId);
+  const evenement_id = props.evenement.id_evenement;
+
+  const inscription = {
+    "benevole_id": benevole_id,
+    "evenement_id": evenement_id
+  }
+
+  return inscriptionStore.contains(inscription); 
+});
+
 function reserverMateriel() {
    
 }
@@ -92,7 +118,13 @@ function reserverMateriel() {
 
 
     <div v-if="settings.selectedRole == 'Benevole'" class="carte-actions">
+      <div v-if="inscrit">
+        <p>Inscrit</p>
+        <button @click="desinscrire()">Se désinscrire</button>
+      </div>
+      <div v-else>
         <button @click="inscrire()">S'inscrire</button>
+      </div>
     </div>
 
 

@@ -4,6 +4,7 @@ import { useSettingsStore } from '@/stores/settings.js'
 const routes = [
     {
         path: '/',
+        name: 'event',
         redirect: '/event'
     },
     {
