@@ -13,7 +13,7 @@ function getAllOrganisateurs() {
 }
 
 function getAllInscriptions() {
-    return {error: 0, data: inscriptions};
+    return {error: 0, data: [...inscriptions]};
 }
 
 function getBenevoleInscriptions(idBenevole) {
