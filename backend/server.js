@@ -4,6 +4,7 @@ const cors = require('cors');
 const swaggerUI = require('swagger-ui-express');
 const routesEvenements = require('./routes/evenements.routes');
 const routesFaq = require('./routes/faq.routes');
+const routesMateriel = require('./routes/materiel.routes');
 const chargerDocumentation = require('./docs/charger-docs');
 
 const app = express();
@@ -24,6 +25,7 @@ chargerDocumentation()
     });
 
 app.use('/event', routesEvenements);
+app.use('/materiel', routesMateriel);
 app.use('/api/faq', routesFaq);
 
 

@@ -7,6 +7,8 @@ info:
 tags:
   - name: Événements
     description: Gestion des événements et des départements
+  - name: Matériel
+    description: Gestion des stocks, catégories et réservations de matériel
   - name: FAQ
     description: Questions et réponses fréquentes
 
@@ -38,6 +40,12 @@ paths:
     $ref: './evenements.yaml#/paths/~1event~1departement'
   /event/departement/{id}:
     $ref: './evenements.yaml#/paths/~1event~1departement~1{id}'
+  /materiel:
+    $ref: './materiel.yaml#/paths/~1materiel'
+  /materiel/categories:
+    $ref: './materiel.yaml#/paths/~1materiel~1categories'
+  /materiel/reservations:
+    $ref: './materiel.yaml#/paths/~1materiel~1reservations'
 
 
 components:
@@ -298,13 +306,13 @@ components:
         id_categorie_materiel:
           type: integer
           example: 1
-        nom_categorie_materiel:
+        nom:
           type: string
           maxLength: 255
           example: Mobilier
       required:
         - id_categorie_materiel
-        - nom_categorie_materiel
+        - nom
 
     Materiel:
       type: object
@@ -315,7 +323,7 @@ components:
         categorie_materiel_id:
           type: integer
           example: 2
-        nom_materiel:
+        nom:
           type: string
           maxLength: 255
           example: Ordinateur portable
@@ -325,12 +333,55 @@ components:
         departement_id:
           type: integer
           example: 1
+        nom_categorie:
+          type: string
+          nullable: true
+          example: Informatique
+        nom_departement:
+          type: string
+          nullable: true
+          example: Informatique
       required:
         - id_materiel
         - categorie_materiel_id
-        - nom_materiel
+        - nom
         - quantite
         - departement_id
+
+    CreateMaterielInput:
+      type: object
+      properties:
+        nom:
+          type: string
+          maxLength: 255
+          example: Vidéoprojecteur
+        quantite:
+          type: integer
+          example: 4
+        categorie_materiel_id:
+          type: integer
+          example: 3
+        departement_id:
+          type: integer
+          example: 1
+      required:
+        - nom
+        - quantite
+        - categorie_materiel_id
+        - departement_id
+
+    MaterielCree:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Matériel créé
+        id_materiel:
+          type: integer
+          example: 14
+      required:
+        - message
+        - id_materiel
 
     ReservationSalle:
       type: object
@@ -357,6 +408,10 @@ components:
         quantite:
           type: integer
           example: 10
+        nom_evenement:
+          type: string
+          nullable: true
+          example: Journée Portes Ouvertes Informatique
       required:
         - evenement_id
         - materiel_id

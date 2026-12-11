@@ -92,22 +92,57 @@ let inscriptions = [
     }
 ];
 
+let categories_materiel = [
+    { "id_categorie_materiel": 1, "nom": "Mobilier" },
+    { "id_categorie_materiel": 2, "nom": "Informatique" },
+    { "id_categorie_materiel": 3, "nom": "Audiovisuel" }
+];
+
 let materiels = [
-    {
-        "id_materiel": 1,
-        "nom": "Ecran",
-        "stock": 10
-    },
-    {
-        "id_materiel": 2,
-        "nom": "Table",
-        "stock": 50
-    },
-    {
-        "id_materiel": 3,
-        "nom": "Chaise",
-        "stock": 100
-    }
+    // Informatique (departement 1)
+    { "id_materiel": 1, "categorie_materiel_id": 2, "nom": "Ordinateur portable", "quantite": 20, "departement_id": 1 },
+    { "id_materiel": 2, "categorie_materiel_id": 1, "nom": "Table", "quantite": 15, "departement_id": 1 },
+    { "id_materiel": 3, "categorie_materiel_id": 1, "nom": "Chaise", "quantite": 100, "departement_id": 1 },
+    { "id_materiel": 10, "categorie_materiel_id": 3, "nom": "Vidéoprojecteur", "quantite": 4, "departement_id": 1 },
+    { "id_materiel": 11, "categorie_materiel_id": 2, "nom": "Multiprise 6 ports", "quantite": 12, "departement_id": 1 },
+    // Génie Civil (departement 2)
+    { "id_materiel": 4, "categorie_materiel_id": 1, "nom": "Table", "quantite": 12, "departement_id": 2 },
+    { "id_materiel": 5, "categorie_materiel_id": 1, "nom": "Chaise", "quantite": 80, "departement_id": 2 },
+    { "id_materiel": 6, "categorie_materiel_id": 2, "nom": "Ordinateur portable", "quantite": 6, "departement_id": 2 },
+    { "id_materiel": 12, "categorie_materiel_id": 1, "nom": "Panneau d'affichage", "quantite": 8, "departement_id": 2 },
+    // Réseaux et Télécoms (departement 3)
+    { "id_materiel": 7, "categorie_materiel_id": 2, "nom": "Ordinateur portable", "quantite": 15, "departement_id": 3 },
+    { "id_materiel": 8, "categorie_materiel_id": 1, "nom": "Table", "quantite": 10, "departement_id": 3 },
+    { "id_materiel": 9, "categorie_materiel_id": 1, "nom": "Chaise", "quantite": 60, "departement_id": 3 },
+    { "id_materiel": 13, "categorie_materiel_id": 3, "nom": "Micro sans fil", "quantite": 3, "departement_id": 3 }
+];
+
+let reservations_materiel = [
+    // JPO Informatique
+    { "evenement_id": 1, "materiel_id": 1, "quantite": 10 },
+    { "evenement_id": 1, "materiel_id": 2, "quantite": 6 },
+    { "evenement_id": 1, "materiel_id": 3, "quantite": 40 },
+    { "evenement_id": 1, "materiel_id": 10, "quantite": 2 },
+    // Session lycéens Informatique
+    { "evenement_id": 2, "materiel_id": 1, "quantite": 8 },
+    { "evenement_id": 2, "materiel_id": 2, "quantite": 4 },
+    { "evenement_id": 2, "materiel_id": 3, "quantite": 30 },
+    // JPO Génie Civil
+    { "evenement_id": 3, "materiel_id": 4, "quantite": 8 },
+    { "evenement_id": 3, "materiel_id": 5, "quantite": 50 },
+    { "evenement_id": 3, "materiel_id": 6, "quantite": 3 },
+    // Visite labos Génie Civil
+    { "evenement_id": 4, "materiel_id": 4, "quantite": 5 },
+    { "evenement_id": 4, "materiel_id": 5, "quantite": 30 },
+    // JPO Réseaux et Télécoms
+    { "evenement_id": 5, "materiel_id": 7, "quantite": 8 },
+    { "evenement_id": 5, "materiel_id": 8, "quantite": 6 },
+    { "evenement_id": 5, "materiel_id": 9, "quantite": 40 },
+    { "evenement_id": 5, "materiel_id": 13, "quantite": 2 },
+    // Découverte des formations Réseaux et Télécoms
+    { "evenement_id": 6, "materiel_id": 7, "quantite": 5 },
+    { "evenement_id": 6, "materiel_id": 8, "quantite": 4 },
+    { "evenement_id": 6, "materiel_id": 9, "quantite": 30 }
 ];
 
 export {
@@ -115,5 +150,7 @@ export {
     evenements,
     benevoles,
     inscriptions,
-    materiels
+    categories_materiel,
+    materiels,
+    reservations_materiel
 }

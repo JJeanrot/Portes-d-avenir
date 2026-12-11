@@ -6,7 +6,8 @@ let departements = [
 
 let categories_materiel = [
     { "id_categorie_materiel": 1, "nom": "Mobilier" },
-    { "id_categorie_materiel": 2, "nom": "Informatique" }
+    { "id_categorie_materiel": 2, "nom": "Informatique" },
+    { "id_categorie_materiel": 3, "nom": "Audiovisuel" }
 ];
 
 let salles = [
@@ -48,7 +49,12 @@ let materiels = [
     // Réseaux et Télécoms (departement 3)
     { "id_materiel": 7, "categorie_materiel_id": 2, "nom": "Ordinateur portable", "quantite": 15, "departement_id": 3 },
     { "id_materiel": 8, "categorie_materiel_id": 1, "nom": "Table", "quantite": 10, "departement_id": 3 },
-    { "id_materiel": 9, "categorie_materiel_id": 1, "nom": "Chaise", "quantite": 60, "departement_id": 3 }
+    { "id_materiel": 9, "categorie_materiel_id": 1, "nom": "Chaise", "quantite": 60, "departement_id": 3 },
+    // Matériel supplémentaire pour tests
+    { "id_materiel": 10, "categorie_materiel_id": 3, "nom": "Vidéoprojecteur", "quantite": 4, "departement_id": 1 },
+    { "id_materiel": 11, "categorie_materiel_id": 2, "nom": "Multiprise 6 ports", "quantite": 12, "departement_id": 1 },
+    { "id_materiel": 12, "categorie_materiel_id": 1, "nom": "Panneau d'affichage", "quantite": 8, "departement_id": 2 },
+    { "id_materiel": 13, "categorie_materiel_id": 3, "nom": "Micro sans fil", "quantite": 3, "departement_id": 3 }
 ];
 
 let reservations_salle = [
@@ -74,6 +80,7 @@ let reservations_materiel = [
     { "evenement_id": 1, "materiel_id": 1, "quantite": 10 },
     { "evenement_id": 1, "materiel_id": 2, "quantite": 6 },
     { "evenement_id": 1, "materiel_id": 3, "quantite": 40 },
+    { "evenement_id": 1, "materiel_id": 10, "quantite": 2 },
     // Session lycéens Informatique
     { "evenement_id": 2, "materiel_id": 1, "quantite": 8 },
     { "evenement_id": 2, "materiel_id": 2, "quantite": 4 },
@@ -89,6 +96,7 @@ let reservations_materiel = [
     { "evenement_id": 5, "materiel_id": 7, "quantite": 8 },
     { "evenement_id": 5, "materiel_id": 8, "quantite": 6 },
     { "evenement_id": 5, "materiel_id": 9, "quantite": 40 },
+    { "evenement_id": 5, "materiel_id": 13, "quantite": 2 },
     // Découverte des formations Réseaux et Télécoms
     { "evenement_id": 6, "materiel_id": 7, "quantite": 5 },
     { "evenement_id": 6, "materiel_id": 8, "quantite": 4 },

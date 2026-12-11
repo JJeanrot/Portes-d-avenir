@@ -16,6 +16,11 @@ const routes = [
         component: () => import('@/views/eventPage.vue')
     },
     {
+        path: '/materiel',
+        name: 'materiel',
+        component: () => import('@/views/materielPage.vue')
+    },
+    {
         path: '/event/validation',
         name: 'eventValidation',
         component: () => import('@/views/eventValidationView.vue')
